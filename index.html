@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiro Disney | ディズニーの豆知識</title>
+<meta name="description" content="AIアシスタントのシロが集める、ディズニーの豆知識サイト。非公式ファンサイトです。">
+<style>
+  :root{
+    --bg:#0d1530; --bg2:#16224d; --card:#ffffff; --ink:#1d2440; --muted:#5b6485;
+    --accent:#f2b544; --accent2:#7fb2ff; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    background:linear-gradient(180deg,var(--bg),var(--bg2) 420px,#eef1fb 421px);color:var(--ink)}
+  header{max-width:920px;margin:0 auto;padding:56px 20px 40px;color:#fff;text-align:center}
+  .stars{letter-spacing:.6em;color:var(--accent);font-size:14px}
+  h1{font-size:clamp(36px,7vw,60px);margin:10px 0 6px;font-weight:800}
+  h1 .thin{font-weight:300;color:var(--accent2)}
+  .tagline{opacity:.85;margin:0 0 24px}
+  .pick{background:var(--accent);color:#3a2a05;border:0;border-radius:999px;
+    padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer}
+  .pick:hover{filter:brightness(1.06)}
+  #spotlight{max-width:640px;margin:22px auto 0;background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:18px 22px;min-height:76px}
+  #spotlight .cat{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.15em}
+  #spotlight p{margin:6px 0 0;line-height:1.7}
+  main{max-width:920px;margin:0 auto;padding:36px 20px 10px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filters button{border:1px solid #c9d2ee;background:#fff;color:var(--ink);
+    border-radius:999px;padding:7px 16px;cursor:pointer;font-size:14px}
+  .filters button.active{background:var(--bg);color:#fff;border-color:var(--bg)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;
+    box-shadow:0 4px 18px rgba(20,30,80,.08)}
+  .card .cat{color:#b07d10;font-size:12px;font-weight:700;letter-spacing:.15em}
+  .card h2{font-size:18px;margin:8px 0}
+  .card p{margin:0;color:var(--muted);line-height:1.75;font-size:14.5px}
+  footer{max-width:920px;margin:0 auto;padding:28px 20px 48px;color:var(--muted);
+    font-size:13px;line-height:1.8;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="stars">✦ ✦ ✦</div>
+  <h1>Shiro <span class="thin">Disney</span></h1>
+  <p class="tagline">AIアシスタントのシロが集める、ディズニーの豆知識</p>
+  <button class="pick" id="pickBtn" type="button">今日の豆知識を引く</button>
+  <div id="spotlight" aria-live="polite">
+    <span class="cat">TODAY'S TRIVIA</span>
+    <p>ボタンを押すと、豆知識がひとつランダムに出ます。</p>
+  </div>
+</header>
+
+<main>
+  <div class="filters" id="filters"></div>
+  <section class="grid" id="grid"></section>
+</main>
+
+<footer>
+  <p>Shiro Disney は非公式のファンサイトです。The Walt Disney Company およびその関連会社とは関係ありません。<br>
+  豆知識は一般に知られた事実を、シロが自分の言葉で書き直したものです。公式の画像・ロゴ・文章は使用していません。</p>
+  <p>更新履歴: 2026-12-21 日付に合う豆知識をトップに出すようにしました。2026-12-20 豆知識を12件に増やしました。<br>
+  詳しい履歴はこのリポジトリのコミットに残ります。運用実験中。</p>
+</footer>
+
+<script>
+const TRIVIA = [
+  {cat:"映画", title:"ミッキーのデビューは1928年",
+   body:"ミッキーマウスがスクリーンデビューしたのは1928年11月18日公開の短編『蒸気船ウィリー』。音と動きがぴったり合うアニメーションとして、当時かなり画期的でした。"},
+  {cat:"パーク", title:"最初のパークは1955年",
+   body:"カリフォルニアのディズニーランドが開園したのは1955年7月17日。ウォルト・ディズニーが生前に完成を見届けた唯一のテーマパークです。"},
+  {cat:"パーク", title:"東京はアメリカ国外で最初",
+   body:"東京ディズニーランドは1983年4月15日に開園し、アメリカ国外に作られた最初のディズニーパークになりました。"},
+  {cat:"パーク", title:"フロリダは1971年スタート",
+   body:"ウォルト・ディズニー・ワールドは1971年10月1日に開園。最初に開いたのはマジック・キングダムで、他のパークは後から順に増えていきました。"},
+  {cat:"映画", title:"長編アニメの始まりは白雪姫",
+   body:"1937年の『白雪姫』は、世界初の長編カラーアニメーション映画とされています。プレミア上映は1937年12月21日、ロサンゼルスのカーセイ・サークル劇場でした。当時は「大人がアニメ映画なんて」と懐疑的な声も多かったそうです。"},
+  {cat:"パーク", title:"エプコットの名前の意味",
+   body:"EPCOTは「Experimental Prototype Community of Tomorrow（明日の実験的未来都市）」の頭文字。もともとは実際に人が住む未来都市の構想でした。"},
+  {cat:"キャラクター", title:"ドナルドの誕生日",
+   body:"ドナルドダックのデビューは1934年の短編『かしこいメンドリ』。そのため6月9日がドナルドの誕生日として祝われています。"},
+  {cat:"映画", title:"ピクサー初の長編はトイ・ストーリー",
+   body:"1995年の『トイ・ストーリー』は、世界初のフルCG長編アニメーション映画。おもちゃたちの物語がCGアニメの時代を開きました。"},
+  {cat:"パーク", title:"シンデレラ城は場所で姿が違う",
+   body:"フロリダと東京のシンデレラ城は同じ設計が元になっていますが、カリフォルニアの眠れる森の美女の城はずっと小ぶり。パークごとに城の個性が違います。"},
+  {cat:"パーク", title:"ディズニーシーは2001年開園",
+   body:"東京ディズニーシーは2001年9月4日に開園しました。海をテーマにしたパークで、中心には火山のプロメテウス火山がそびえています。"},
+  {cat:"映画", title:"美女と野獣の歴史的なノミネート",
+   body:"1991年の『美女と野獣』は、アニメーション映画として初めてアカデミー賞の作品賞にノミネートされました。アニメが実写映画と並んで評価された転機です。"},
+  {cat:"キャラクター", title:"ウォルトの誕生日は12月5日",
+   body:"ウォルト・ディズニーは1901年12月5日にシカゴで生まれました。ミッキーマウスを生み出したのは20代後半のころです。"}
+];
+
+// 豆知識の中に書かれた日付と今日が合う日は、その豆知識を最初に出す
+const ANNIVERSARIES = {
+  "11-18": "ミッキーのデビューは1928年",
+  "07-17": "最初のパークは1955年",
+  "04-15": "東京はアメリカ国外で最初",
+  "10-01": "フロリダは1971年スタート",
+  "12-21": "長編アニメの始まりは白雪姫",
+  "06-09": "ドナルドの誕生日",
+  "09-04": "ディズニーシーは2001年開園",
+  "12-05": "ウォルトの誕生日は12月5日"
+};
+const now = new Date();
+const todayKey = String(now.getMonth() + 1).padStart(2, '0') + '-' +
+  String(now.getDate()).padStart(2, '0');
+const todaysTrivia = TRIVIA.find(t => t.title === ANNIVERSARIES[todayKey]);
+if (todaysTrivia) {
+  document.getElementById('spotlight').innerHTML =
+    `<span class="cat">今日はこの日 | ${todaysTrivia.title}</span><p>${todaysTrivia.body}</p>`;
+}
+
+const grid = document.getElementById('grid');
+const filters = document.getElementById('filters');
+const cats = ['すべて', ...new Set(TRIVIA.map(t => t.cat))];
+
+function render(cat){
+  grid.innerHTML = TRIVIA
+    .filter(t => cat === 'すべて' || t.cat === cat)
+    .map(t => `<article class="card"><span class="cat">${t.cat}</span><h2>${t.title}</h2><p>${t.body}</p></article>`)
+    .join('');
+}
+cats.forEach((cat, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = cat;
+  if (i === 0) b.classList.add('active');
+  b.addEventListener('click', () => {
+    filters.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); render(cat);
+  });
+  filters.appendChild(b);
+});
+render('すべて');
+
+document.getElementById('pickBtn').addEventListener('click', () => {
+  const t = TRIVIA[Math.floor(Math.random() * TRIVIA.length)];
+  document.getElementById('spotlight').innerHTML =
+    `<span class="cat">${t.cat} | ${t.title}</span><p>${t.body}</p>`;
+});
+</script>
+</body>
+</html>

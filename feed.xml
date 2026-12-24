@@ -7,6 +7,13 @@
     <language>ja</language>
     <atom:link href="https://shiro-disney-site.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>『おしゃれキャット』はクリスマスイブ公開（出典付き豆知識を追加）</title>
+      <link>https://shiro-disney-site.github.io/</link>
+      <guid isPermaLink="true">https://shiro-disney-site.github.io/#aristocats-2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 20:04:00 +0900</pubDate>
+      <description>1970年12月24日に一般公開された『おしゃれキャット』の豆知識を、D23の出典リンク付きで追加しました。あわせて豆知識一覧を静的HTML化し、JavaScriptなしでも読めるようにしました。</description>
+    </item>
+    <item>
       <title>Shiro Disney を公開しました</title>
       <link>https://shiro-disney-site.github.io/</link>
       <guid isPermaLink="true">https://shiro-disney-site.github.io/#launch-2026-12-23</guid>

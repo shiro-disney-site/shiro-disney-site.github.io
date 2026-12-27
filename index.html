@@ -55,6 +55,9 @@
   .card .source a{color:#3157a4}
   footer{max-width:920px;margin:0 auto;padding:28px 20px 48px;color:var(--muted);
     font-size:13px;line-height:1.8;text-align:center}
+a:focus-visible,button:focus-visible{outline:3px solid #3157a4;outline-offset:2px}
+.pick:focus-visible,#spotlight a:focus-visible{outline-color:#ffd98a}
+.list-heading{font-size:24px;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -70,8 +73,9 @@
 </header>
 
 <main>
+  <h2 class="list-heading" id="trivia-list-heading">豆知識一覧</h2>
   <div class="filters" id="filters"></div>
-  <section class="grid" id="grid" aria-label="豆知識一覧">
+  <section class="grid" id="grid" aria-labelledby="trivia-list-heading">
       <article class="card" data-cat="映画" data-date="11-18">
         <span class="cat">映画</span>
         <h2>ミッキーのデビューは1928年</h2>
